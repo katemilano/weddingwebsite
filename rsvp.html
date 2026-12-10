@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP — Catherine &amp; Jhonathon</title>
+<meta name="description" content="RSVP for Catherine Milano & Jhon Cifuentes — May 24-25, 2027 — Ravello, Italy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2F3ED;
+    --paper:#FCFBF9;
+    --olive-forest:#4B5842;
+    --olive-forest-deep:#3A4433;
+    --ink:#151513;
+    --ink-soft:#5A5C51;
+    --olive:#778E69;
+    --olive-deep:#282623;
+    --sage:#BCC399;
+    --olive-pale:#E9ECDF;
+    --gold:#E0D4BE;
+    --gold-light:#EDE3D2;
+    --terracotta:#5A6B4F;
+    --line:#DAD2C0;
+    --shadow:0 18px 40px -22px rgba(21,21,19,0.28);
+    --ff-serif:'Cormorant Garamond', serif;
+    --ff-script:'Pinyon Script', cursive;
+    --ff-sans:'Jost', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:var(--ff-sans); color:var(--ink); background:var(--cream);
+    line-height:1.65; -webkit-font-smoothing:antialiased; min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  h1,h2{font-family:var(--ff-serif); color:var(--olive-deep); margin:0 0 .4em; font-weight:500;}
+  a{color:inherit;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 30px; width:100%;}
+  .script{font-family:var(--ff-script); font-weight:400;}
+
+  /* ============ HEADER ============ */
+  header.site-head{padding:30px 0; text-align:center; border-bottom:1px solid var(--line); background:var(--paper);}
+  header.site-head a.home-link{display:inline-flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none;}
+  header.site-head .crest{font-family:var(--ff-script); font-size:1.9rem; color:var(--olive-deep);}
+  header.site-head .sub{font-family:var(--ff-sans); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ============ MAIN ============ */
+  main{flex:1; display:flex; align-items:center; padding:70px 0;}
+  .rsvp-card{background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--olive); border-radius:2px; padding:56px 48px; text-align:center; box-shadow:var(--shadow);}
+  .eyebrow{font-family:var(--ff-sans); text-transform:uppercase; letter-spacing:.22em; font-size:11.5px; color:var(--terracotta); font-weight:600; display:inline-block; margin-bottom:16px;}
+  .rsvp-card h1{font-size:clamp(2.2rem,5vw,3rem);}
+  .rsvp-card .lede{font-size:1.1rem; color:var(--ink-soft); font-weight:300; max-width:520px; margin:14px auto 36px;}
+  .rsvp-details{display:flex; justify-content:center; gap:36px; flex-wrap:wrap; margin-bottom:40px; padding:24px 0; border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);}
+  .rsvp-details div{text-align:center;}
+  .rsvp-details h4{margin:0 0 4px; font-family:var(--ff-sans); text-transform:uppercase; letter-spacing:.1em; font-size:.75rem; color:var(--olive-deep);}
+  .rsvp-details p{margin:0; font-size:.92rem; color:var(--ink-soft);}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; padding:16px 36px; border-radius:999px; font-weight:500; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; transition:background .25s,color .25s,border-color .25s; border:1px solid transparent; cursor:pointer;}
+  .btn-dark{background:var(--olive-forest); border:1px solid var(--olive-forest); color:var(--paper);}
+  .btn-dark:hover{background:var(--olive-forest-deep); border-color:var(--olive-forest-deep);}
+  .btn-ghost{background:transparent; border:1px solid var(--olive-deep); color:var(--olive-deep);}
+  .btn-ghost:hover{background:var(--olive-deep); color:var(--paper);}
+  .actions{display:flex; flex-direction:column; align-items:center; gap:16px;}
+  .deadline-note{margin-top:30px; font-family:var(--ff-serif); font-style:italic; color:var(--ink-soft); font-size:.95rem;}
+
+  @media (max-width:600px){
+    .rsvp-card{padding:40px 24px;}
+    .rsvp-details{gap:22px;}
+  }
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--olive-pale); color:var(--ink-soft); padding:40px 0; text-align:center; border-top:2px solid var(--olive-pale);}
+  footer p{margin:0 0 6px; font-size:.85rem;}
+  footer a{color:var(--terracotta); text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="home-link" href="index.html">
+    <span class="crest script">Catherine &amp; Jhonathon</span>
+    <span class="sub">Villa Eva · Ravello, Italy</span>
+  </a>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="rsvp-card">
+      <span class="eyebrow">We Hope You Can Join Us</span>
+      <h1 class="script">Please RSVP</h1>
+      <p class="lede">We can't wait to celebrate with you in Ravello. Please let us know if you'll be joining us by RSVPing through our Zola wedding page.</p>
+
+      <div class="rsvp-details">
+        <div>
+          <h4>Welcome Party</h4>
+          <p>Mon, May 24, 2027</p>
+        </div>
+        <div>
+          <h4>Wedding Day</h4>
+          <p>Tue, May 25, 2027</p>
+        </div>
+        <div>
+          <h4>Location</h4>
+          <p>Ravello, Italy</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-dark" href="https://www.zola.com/wedding/kateandjhon/rsvp" target="_blank" rel="noopener">RSVP Now on Zola</a>
+        <a class="btn btn-ghost" href="index.html">&larr; Back to the Homepage</a>
+      </div>
+
+      <p class="deadline-note">Questions? Reach out any time — we're happy to help with anything travel or wedding-related.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Catherine &amp; Jhonathon</strong> &middot; Villa Eva, Ravello, Italy &middot; May 24&ndash;25, 2027</p>
+    <p><a href="mailto:jhonathonandkate@gmail.com">jhonathonandkate@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
