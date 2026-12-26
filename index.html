@@ -272,6 +272,87 @@
   .dc-event p{margin:0; font-size:.95rem; line-height:1.75; color:var(--ink-soft);}
   @media (max-width:600px){ .dc-pairs{gap:14px;} .dc-label{font-size:1.6rem;} .dc-event{grid-template-columns:1fr; gap:8px;} #dress-code .dc-title{font-size:42px;} }
 
+
+  /* ============ PASSPORT & ENTRY ============ */
+  .pe-section{position:relative; overflow:hidden;}
+  .pe-head{position:relative; padding-top:6px;}
+  .pe-stamp{position:absolute; top:-18px; right:2%; width:132px; height:132px; color:var(--olive); opacity:.34; transform:rotate(-14deg); pointer-events:none;}
+  .pe-title{font-family:var(--ff-script); font-size:50px; font-weight:400; color:var(--olive-forest); margin:0 0 8px; line-height:1.15;}
+  .pe-head .eyebrow, .pe-head .eyebrow-sea{color:var(--terracotta);} .pe-head .eyebrow::before,.pe-head .eyebrow::after{background:var(--terracotta);}
+  .pe-head .lede{color:var(--ink-soft); margin-left:auto; margin-right:auto;}
+  .pe-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:46px; align-items:stretch;}
+  .pe-card{position:relative; display:grid; grid-template-columns:78px 1fr; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 36px -24px rgba(21,21,19,.35); overflow:hidden; transition:transform .3s ease, box-shadow .3s ease;}
+  .pe-card:hover{transform:translateY(-4px); box-shadow:0 26px 44px -24px rgba(21,21,19,.4);}
+  .pe-rail{position:relative; background:var(--olive-forest); color:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px 6px; background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 10px, transparent 10px 20px);}
+  .pe-rail::after{content:""; position:absolute; top:12px; bottom:12px; right:-1px; width:0; border-right:2px dotted var(--paper);}
+  .pe-num{font-family:var(--ff-serif); font-size:2.3rem; font-weight:500; line-height:1; letter-spacing:.02em;}
+  .pe-step{font-family:var(--ff-sans); font-size:.58rem; letter-spacing:.24em; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); opacity:.85;}
+  .pe-body{padding:28px 30px 26px; display:flex; flex-direction:column; gap:14px; min-width:0;}
+  .pe-top{display:flex; align-items:center; gap:14px;}
+  .pe-top h4{margin:0; font-family:var(--ff-serif); font-size:1.55rem; font-weight:500; color:var(--olive-deep); line-height:1.15;}
+  .pe-icon{width:46px; height:46px; flex-shrink:0; border-radius:50%; background:var(--olive-pale); color:var(--olive-forest); display:flex; align-items:center; justify-content:center; border:1px solid var(--line);}
+  .pe-icon svg{width:22px; height:22px;}
+  .pe-stat{display:flex; align-items:center; gap:18px; padding:14px 18px; background:var(--cream); border-radius:10px; border:1px dashed var(--line);}
+  .pe-stat div{display:flex; flex-direction:column; line-height:1.1;}
+  .pe-stat b{font-family:var(--ff-serif); font-size:2.8rem; font-weight:500; color:var(--olive-forest);}
+  .pe-stat span{font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); font-weight:500; margin-top:2px;}
+  .pe-stat i{flex:1; height:1px; background:linear-gradient(90deg, var(--line), var(--olive), var(--line)); position:relative; min-width:24px;}
+
+  /* polish */
+  .pe-title{font-size:clamp(38px,6.4vw,50px); text-wrap:balance;}
+  .pe-head .lede{max-width:620px; font-size:clamp(1rem,2.5vw,1.12rem); line-height:1.75; text-wrap:balance;}
+  .pe-grid{gap:clamp(18px,3vw,30px); margin-top:clamp(30px,5vw,50px);}
+  .pe-card{grid-template-columns:clamp(62px,7vw,80px) 1fr; border-radius:16px;}
+  .pe-num{font-size:clamp(1.9rem,3.4vw,2.4rem); font-variant-numeric:lining-nums;}
+  .pe-step{font-size:.56rem; letter-spacing:.28em; font-weight:500;}
+  .pe-body{padding:clamp(22px,3vw,32px) clamp(20px,3vw,32px) clamp(22px,3vw,30px); gap:16px;}
+  .pe-top{gap:14px;}
+  .pe-top h4{font-size:clamp(1.35rem,3vw,1.6rem); letter-spacing:.005em; display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px;}
+  .pe-top h4 .tag-new{font-family:var(--ff-mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:999px; line-height:1.2; font-weight:500;}
+  .pe-stat{padding:16px 20px;}
+  .pe-stat b{font-size:clamp(2.3rem,5vw,2.9rem); font-variant-numeric:lining-nums;}
+  .pe-stat span{font-size:.6rem; letter-spacing:.18em; line-height:1.4;}
+  .pe-body p, .pe-list li{font-size:clamp(.9rem,1.7vw,.95rem); line-height:1.75; font-weight:400;}
+  .pe-list{gap:12px;}
+  .pe-list b{font-weight:600; color:var(--olive-forest);}
+  .pe-note{font-size:1.05rem !important; line-height:1.5 !important;}
+  .pe-chip{font-size:.64rem; padding:7px 16px;}
+  .pe-link{font-size:.74rem; letter-spacing:.14em; padding:12px 24px; max-width:100%;}
+  @media (max-width:900px){ .pe-grid{max-width:560px; margin-left:auto; margin-right:auto;} }
+  @media (max-width:560px){ .pe-rail{padding:9px 18px;} .pe-stat{padding:13px 14px;} .pe-stat span{font-size:.56rem; letter-spacing:.14em;} .pe-top h4{font-size:1.3rem;} .pe-icon{width:42px; height:42px;} .pe-link{width:100%; justify-content:center;} .pe-cta{text-align:left;} }
+  @media (max-width:360px){ .pe-link{font-size:.68rem; letter-spacing:.07em; padding:12px 14px; gap:6px;} .pe-body{padding:20px 14px;} .pe-stat b{font-size:2rem;} }
+
+  /* fixed-length arrow + plain bold call-out */
+  .pe-stat{justify-content:center; gap:16px;}
+  .pe-cta{margin:auto 0 0 !important; font-family:var(--ff-sans); font-size:1.02rem !important; font-weight:700 !important; letter-spacing:.02em; color:var(--olive-forest) !important; line-height:1.3 !important;}
+  /* arrow between the two figures */
+  .pe-stat{align-items:flex-start;}
+  .pe-stat i{flex:0 0 clamp(48px,13vw,96px); width:clamp(48px,13vw,96px); min-width:0; height:1px; background:var(--olive); align-self:flex-start; margin-top:calc(clamp(2.3rem,5vw,2.9rem) * .55); position:relative; opacity:.9;}
+  .pe-stat i::after{content:""; position:absolute; right:0; top:-4px; width:8px; height:8px; border-top:1.5px solid var(--olive); border-right:1.5px solid var(--olive); transform:rotate(45deg); transform-origin:center; background:none;}
+  @media (max-width:380px){ .pe-stat{gap:9px !important; padding:12px 10px !important;} .pe-stat span{letter-spacing:.08em !important; font-size:.54rem !important;} }
+  .pe-best b{color:var(--olive);}
+  .pe-body p{margin:0; font-size:.95rem; line-height:1.7; color:var(--ink-soft);}
+  .pe-chip{align-self:flex-start; font-family:var(--ff-mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--olive-forest); border:1px solid var(--olive); border-radius:999px; padding:6px 14px; margin-top:auto;}
+  .pe-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .pe-list li{position:relative; padding-left:22px; font-size:.93rem; line-height:1.65; color:var(--ink-soft);}
+  .pe-list li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; background:var(--olive); transform:rotate(45deg);}
+  .pe-list b{color:var(--olive-deep); font-weight:500;}
+  .pe-note{font-family:var(--ff-serif); font-style:italic; font-size:1rem !important; color:var(--olive-forest) !important;}
+  .pe-link{align-self:flex-start; margin-top:auto; display:inline-flex; gap:8px; align-items:center; text-decoration:none; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500; color:var(--olive-deep); border:1px solid var(--olive-deep); border-radius:999px; padding:11px 22px; transition:background .25s,color .25s,border-color .25s;}
+  .pe-link:hover{background:var(--olive-forest); border-color:var(--olive-forest); color:var(--paper);}
+  @media (max-width:900px){ .pe-grid{grid-template-columns:1fr;} .pe-stamp{width:96px; height:96px; right:0; top:-26px;} }
+  @media (max-width:560px){
+    .pe-title{font-size:40px;}
+    .pe-card{grid-template-columns:1fr;}
+    .pe-rail{flex-direction:row; justify-content:flex-start; gap:12px; padding:10px 18px;}
+    .pe-rail::after{top:auto; bottom:-1px; left:12px; right:12px; width:auto; height:0; border-right:0; border-bottom:2px dotted var(--paper);}
+    .pe-step{writing-mode:horizontal-tb; transform:none;}
+    .pe-num{font-size:1.5rem;}
+    .pe-body{padding:22px 18px 22px;}
+    .pe-stat{padding:12px 14px;} .pe-stat b{font-size:2.3rem;}
+    .pe-stamp{display:none;}
+  }
+
   /* ============ WEEKEND EVENTS (stationery-style itinerary) ============ */
   #schedule .wk-head{margin-bottom:34px;}
   #schedule .wk-title{font-family:var(--ff-script); font-weight:400; font-size:clamp(3rem,8vw,4.6rem); color:var(--olive-forest); margin:0; line-height:1.1;}
@@ -1060,21 +1141,59 @@
 </section> -->
 
 <!-- ============ GETTING THERE ============ -->
-<section class="section band-olive" id="passport">
+<section class="section band-olive pe-section" id="passport">
   <div class="wrap">
-
-
-    <div id="entry" style="margin-top:70px;">
-      <div class="center">
+    <div id="entry">
+      <div class="center pe-head">
+        <svg class="pe-stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="peArc" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <text font-family="Jost, sans-serif" font-size="15" font-weight="600" letter-spacing="5.4" fill="currentColor"><textPath href="#peArc" startOffset="0">ITALIA &#183; RAVELLO &#183; AMALFI COAST &#183; ENTRY &#183;</textPath></text>
+          <text x="100" y="92" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" letter-spacing="3" fill="currentColor">MAY</text>
+          <text x="100" y="122" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="34" font-weight="600" fill="currentColor">25</text>
+          <text x="100" y="140" text-anchor="middle" font-family="Jost, sans-serif" font-size="12" font-weight="600" letter-spacing="3" fill="currentColor">2027</text>
+        </svg>
         <span class="eyebrow eyebrow-sea">Passport &amp; Entry</span>
-        <h3 style="font-size: 50px;
-    font-family: var(--ff-script);">What you need at the border.</h3>
-        <p class="lede center" style="color:var(--ink-soft);">Check your passport <strong>NOW</strong> to make sure your passport doesn't expire. If you don't have a valid passport apply for your passport <strong>NOW</strong>! It can take a while to get in!</p>
+        <h3 class="pe-title">What you need at the border.</h3>
+        <p class="lede center">Check your passport <strong>now</strong> to make sure it won&rsquo;t expire before the trip. If you don&rsquo;t have a valid passport, apply <strong>now</strong> &mdash; it can take a while to come in.</p>
       </div>
 
-      <div class="grid-2 mt-lg">
-        <div class="check-card"><div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h3M15 12h3M6 17h12"/></svg></div><div><h4>Passport validity</h4><p>Valid at least 3 months past your departure date from Italy — 6 months recommended.</p></div></div>
-        <div class="check-card"><div class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6-5.5-3-5.5 3 1-6L3 8.9 9 8z"/></svg></div><div><h4>ETIAS <span class="tag-new">Update · Dec 2026</span></h4><p>The EU has pulled its previous late-2026 target and not yet confirmed a new launch date for this travel authorization — it may not be required by May 2027, but keep an eye on it. It'll be a short online form (not a visa, ~€20), applied for before you fly, and valid for visa-exempt travelers from the US, UK, Canada, and Australia. We'll update this page the moment a date is confirmed — official info at <a href="https://travel-europe.europa.eu/etias_en" target="_blank" rel="noopener">travel-europe.europa.eu/etias</a>.</p></div></div>
+      <div class="pe-grid">
+        <article class="pe-card">
+          <div class="pe-rail"><span class="pe-num">01</span><span class="pe-step">Step one</span></div>
+          <div class="pe-body">
+            <div class="pe-top">
+              <span class="pe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 17h7"/></svg></span>
+              <h4>Passport validity</h4>
+            </div>
+            <div class="pe-stat">
+              <div><b>3</b><span>months minimum</span></div>
+              <i aria-hidden="true"></i>
+              <div class="pe-best"><b>6</b><span>months recommended</span></div>
+            </div>
+            <p>Your passport should be valid for at least 3 months past your departure date from Italy &mdash; 6 months is recommended.</p>
+            <p class="pe-cta">Check it today!</p>
+          </div>
+        </article>
+
+        <article class="pe-card">
+          <div class="pe-rail"><span class="pe-num">02</span><span class="pe-step">Step two</span></div>
+          <div class="pe-body">
+            <div class="pe-top">
+              <span class="pe-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+              <h4>ETIAS <span class="tag-new">Update &middot; Dec 2026</span></h4>
+            </div>
+            <ul class="pe-list">
+              <li><b>Not a visa.</b> A short online form, about &euro;20, completed before you fly.</li>
+              <li><b>Who it&rsquo;s for.</b> Visa-exempt travelers from the US, UK, Canada and Australia.</li>
+              <li><b>Where it stands.</b> The EU has pulled its late-2026 target and not yet confirmed a new launch date, so it may not be required by May 2027.</li>
+            </ul>
+            <p class="pe-note">We&rsquo;ll update this page the moment a date is confirmed.</p>
+            <a class="pe-link" href="https://travel-europe.europa.eu/etias_en" target="_blank" rel="noopener">Official ETIAS info <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </div>
