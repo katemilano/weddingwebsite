@@ -95,6 +95,62 @@
   footer{background:var(--paper); color:var(--ink-soft); padding:40px 0; text-align:center; border-top:2px solid var(--line);}
   footer p{margin:0 0 6px; font-size:.85rem;}
   footer a{color:var(--terracotta); text-decoration:underline;}
+
+  /* ============ RESPONSIVE: whole RSVP card fits on first screen ============ */
+  html{-webkit-text-size-adjust:100%;}
+  body{min-height:100vh; min-height:100dvh;}
+  img,svg{max-width:100%;}
+  .wrap{padding:0 clamp(12px,4vw,30px);}
+  header.site-head{padding:clamp(8px,2.2vh,28px) 12px;}
+  header.site-head .crest{font-size:clamp(.85rem, min(4.4vw,3.4vh), 1.7rem); letter-spacing:.12em; white-space:nowrap;}
+  header.site-head .sub{font-size:clamp(.55rem,1.5vh,.7rem); letter-spacing:.3em;}
+  main{padding:clamp(10px,3.2vh,56px) 0; align-items:flex-start;}
+  .invite-stripe{height:clamp(8px,1.6vh,14px);}
+  .invite-frame{margin:clamp(8px,1.8vh,18px); outline-offset:clamp(3px,.6vh,5px); padding:clamp(16px,4.6vh,52px) clamp(14px,4vw,40px) clamp(14px,4vh,44px);}
+  .eyebrow{font-size:clamp(9.5px,1.5vh,11.5px); margin-bottom:clamp(6px,1.4vh,16px);}
+  .invite h1{font-size:clamp(34px, min(13vw,8.4vh), 62px);}
+  .orn{margin:clamp(8px,1.8vh,18px) auto clamp(8px,2vh,22px); max-width:min(260px,60%);}
+  .invite .lede{font-size:clamp(.88rem,2vh,1.1rem); line-height:1.5; margin:0 auto clamp(12px,3.6vh,38px);}
+  .invite-events{gap:clamp(4px,1vw,10px);}
+  .ev-day{font-size:clamp(.6rem,1.5vh,.72rem); letter-spacing:.26em;}
+  .ev-date{font-size:clamp(1.9rem, min(9vw,5.8vh), 3rem); line-height:1.1;}
+  .ev h4{font-size:clamp(.95rem,2.3vh,1.25rem);}
+  .ev p{font-size:clamp(.66rem,1.5vh,.76rem);}
+  .ev-mid span{font-size:clamp(1.5rem,4.4vh,2.4rem);}
+  .ev-loc{margin:clamp(10px,2.8vh,26px) 0 clamp(12px,3.4vh,36px); font-size:clamp(.58rem,1.5vh,.78rem); letter-spacing:.22em; line-height:1.5;}
+  .invite .actions{gap:clamp(8px,1.6vh,14px);}
+  .btn{padding:clamp(11px,2.2vh,16px) clamp(20px,5vw,36px); font-size:clamp(.72rem,1.7vh,.85rem);}
+  .deadline-note{margin-top:clamp(10px,2.6vh,30px); font-size:clamp(.78rem,1.8vh,.95rem); line-height:1.4;}
+  /* phones: keep the two dates side by side instead of stacking */
+  @media (max-width:600px){
+    header.site-head{padding:9px 10px;}
+    main{padding:10px 0;}
+    .invite-frame{margin:8px; padding:clamp(16px,3.2vh,30px) 12px clamp(14px,3vh,26px);}
+    .invite h1{font-size:clamp(34px,min(12.5vw,6.8vh),56px);}
+    .orn{margin:8px auto 10px;}
+    .invite .lede{margin-bottom:clamp(10px,2.4vh,24px); font-size:clamp(.85rem,1.9vh,1rem);}
+    .ev-date{font-size:clamp(1.8rem,min(8.6vw,5vh),2.6rem);}
+    .ev-loc{margin:clamp(8px,2vh,16px) 0 clamp(10px,2.4vh,20px);}
+    .invite .actions .btn{padding:clamp(10px,1.8vh,14px) 20px;}
+    .deadline-note{margin-top:clamp(8px,1.6vh,16px);}
+  }
+  @media (max-width:600px) and (max-height:820px){ .deadline-note{display:none;} }
+  @media (max-width:600px){
+    .invite-events{grid-template-columns:1fr auto 1fr !important;}
+    .ev-mid{margin:0 !important; padding:0 2px;}
+    .invite .actions{flex-direction:column; width:100%;}
+    .invite .actions .btn{width:100%; max-width:340px;}
+  }
+  /* short screens (small phones, landscape phones, short laptop windows) */
+  @media (max-height:640px){ .deadline-note{display:none;} }
+  @media (max-height:520px){
+    .orn{display:none;} .ev-loc{display:none;} .eyebrow{display:none;}
+    .invite .actions{flex-direction:row !important;} .invite .actions .btn{width:auto !important;}
+    header.site-head .sub{display:none;}
+    .invite h1{margin-top:4px;} .invite .lede{margin:6px auto 10px;} .invite .actions{margin-top:12px;} .invite-frame{padding-top:14px; padding-bottom:14px;}
+  }
+  @media (max-width:360px){ .invite .lede{font-size:.82rem;} .ev h4{font-size:.9rem;} .invite-frame{padding-left:8px; padding-right:8px;} }
+  @media (max-width:340px){ header.site-head .crest{letter-spacing:.06em;} .btn{letter-spacing:.04em;} }
 </style>
 </head>
 <body>
