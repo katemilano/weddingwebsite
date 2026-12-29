@@ -420,7 +420,14 @@
   @media (max-width:1000px){ .td-card{flex-basis:calc(50% - 14px); max-width:calc(50% - 14px);} }
   @media (max-width:640px){ .td-card{flex-basis:100%; max-width:100%;} .td-grid{gap:22px; margin-top:34px;} .td-chip{padding:8px 13px 8px 11px; font-size:.78rem; gap:6px;} .td-chip svg{width:16px; height:16px;} .td-chips{gap:8px;} }
   /* RSVP button (filled green) */
-  .rsvp-btn{background:var(--olive-forest); border:1px solid var(--olive-forest); color:var(--paper); margin-top:30px; padding:16px 44px; box-shadow:0 12px 22px -14px rgba(58,68,51,.7);}
+  .cal-menu{width:90%; margin:10px auto 0; display:flex; flex-direction:column; gap:8px;}
+.cal-menu[hidden]{display:none;}
+.cal-opt{display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; padding:12px 18px; border:1px solid color-mix(in srgb,var(--olive) 40%, transparent); border-radius:14px; background:var(--paper); color:var(--olive-deep); transition:background .2s, border-color .2s, transform .2s;}
+.cal-opt strong{font-family:var(--ff-serif); font-size:1.05rem; font-weight:600;}
+.cal-opt span{font-family:var(--ff-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--olive);}
+.cal-opt:hover{background:var(--olive-pale); border-color:var(--olive); transform:translateY(-1px);}
+@media (max-width:520px){.cal-opt{flex-direction:column; align-items:flex-start; gap:2px;} .cal-opt span{text-align:left;}}
+.rsvp-btn{background:var(--olive-forest); border:1px solid var(--olive-forest); color:var(--paper); margin-top:30px; padding:16px 44px; box-shadow:0 12px 22px -14px rgba(58,68,51,.7);}
   .rsvp-btn:hover{background:var(--olive-forest-deep); border-color:var(--olive-forest-deep); color:var(--paper); transform:translateY(-2px); box-shadow:0 16px 26px -14px rgba(58,68,51,.8);}
   /* ============ WEEKEND EVENTS (stationery-style itinerary) ============ */
   #schedule .wk-head{margin-bottom:34px;}
@@ -855,7 +862,12 @@
         <div><div class="cc-num" id="cd-mins">--</div><div class="cc-unit">Mins</div></div>
         <div><div class="cc-num" id="cd-secs">--</div><div class="cc-unit">Secs</div></div>
       </div>
-      <a class="btn btn-dark" style="width:90%; justify-content:center; margin:18px auto 0; display:flex;" id="gcalBtn" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <button type="button" class="btn btn-dark" style="width:90%; justify-content:center; margin:18px auto 0; display:flex;" id="gcalBtn" aria-expanded="false" aria-controls="gcalMenu">Add to Google Calendar</button>
+      <div class="cal-menu" id="gcalMenu" hidden>
+        <a class="cal-opt" id="gcal-welcome" href="#" target="_blank" rel="noopener"><strong>Welcome Party</strong><span>Mon, May 24 &middot; 6:30 PM</span></a>
+        <a class="cal-opt" id="gcal-ceremony" href="#" target="_blank" rel="noopener"><strong>Ceremony</strong><span>Tue, May 25 &middot; 4:00 PM</span></a>
+        <a class="cal-opt" id="gcal-reception" href="#" target="_blank" rel="noopener"><strong>Reception</strong><span>Tue, May 25 &middot; following the ceremony</span></a>
+      </div>
       <button class="btn btn-dark" style="width:90%; justify-content:center; margin:12px auto 0; display:flex;" id="icsBtn">Add to Apple Calendar</button>
  
     </div>
@@ -1881,31 +1893,59 @@
 
   function pad(n){ return String(n).padStart(2,'0'); }
   function toICSDate(d){ return d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z'; }
-  var startDate = TARGET_DATE;
-  var endDate = new Date(TARGET_DATE.getTime() + 3*60*60*1000);
+  var EVENTS = [
+    { id:'welcome', title:"Welcome Party — Catherine & Jhonathon's Wedding",
+      start:new Date("2027-05-24T18:30:00+02:00"), end:new Date("2027-05-24T22:30:00+02:00"),
+      loc:"Ristorante Torre Normanna, 4 Via Diego Taiani, Maiori, Campania 84010, Italy",
+      desc:"Welcome party the evening before the wedding. Transportation departs promptly at 6:00 PM from Via Giovanni Boccaccio, 4-2, Ravello (40.649053, 14.613126). Cocktail casual attire." },
+    { id:'ceremony', title:"Ceremony — Catherine & Jhonathon's Wedding",
+      start:TARGET_DATE, end:new Date("2027-05-25T17:00:00+02:00"),
+      loc:"Duomo di Ravello, Piazza Duomo, Ravello, Campania 84010, Italy",
+      desc:"Wedding ceremony at the Duomo di Ravello. Walking distance from every hotel in Ravello; the streets are cobblestone with stairs, so please wear comfortable shoes. Formal attire." },
+    { id:'reception', title:"Reception — Catherine & Jhonathon's Wedding",
+      start:new Date("2027-05-25T17:00:00+02:00"), end:new Date("2027-05-25T23:00:00+02:00"),
+      loc:"Villa Eva, Via Santa Chiara 3, Ravello, Campania 84010, Italy",
+      desc:"Reception immediately following the ceremony at Villa Eva, a short walk from the Duomo di Ravello (cobblestone with some stairs). Formal attire." }
+  ];
 
-  var gcalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-    + "&text=" + encodeURIComponent("Catherine & Jhonathon's Wedding — Villa Eva, Ravello")
-    + "&dates=" + toICSDate(startDate) + "/" + toICSDate(endDate)
-    + "&details=" + encodeURIComponent("Save the date for Catherine & Jhonathon's wedding at Villa Eva, Ravello, Italy. Ceremony and reception times to follow — check the wedding website for updates.")
-    + "&location=" + encodeURIComponent("Villa Eva, Via Santa Chiara 3, Ravello, Italy");
-  document.getElementById('gcalBtn').setAttribute('href', gcalUrl);
+  function gcalLink(ev){
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(ev.title)
+      + "&dates=" + toICSDate(ev.start) + "/" + toICSDate(ev.end)
+      + "&details=" + encodeURIComponent(ev.desc)
+      + "&location=" + encodeURIComponent(ev.loc);
+  }
+  EVENTS.forEach(function(ev){
+    var el = document.getElementById('gcal-' + ev.id);
+    if(el) el.setAttribute('href', gcalLink(ev));
+  });
 
+  var gBtn = document.getElementById('gcalBtn');
+  var gMenu = document.getElementById('gcalMenu');
+  gBtn.addEventListener('click', function(){
+    var open = gMenu.hasAttribute('hidden');
+    if(open){ gMenu.removeAttribute('hidden'); } else { gMenu.setAttribute('hidden',''); }
+    gBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  function icsEscape(t){ return t.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); }
   document.getElementById('icsBtn').addEventListener('click', function(){
-    var ics = [
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Villa Eva Wedding//EN","BEGIN:VEVENT",
-      "UID:" + Date.now() + "@villaevawedding",
-      "DTSTAMP:" + toICSDate(new Date()),
-      "DTSTART:" + toICSDate(startDate),
-      "DTEND:" + toICSDate(endDate),
-      "SUMMARY:Catherine & Jhonathon's Wedding — Villa Eva, Ravello",
-      "DESCRIPTION:Save the date for Catherine & Jhonathon's wedding at Villa Eva\\, Ravello\\, Italy. Ceremony and reception times to follow.",
-      "LOCATION:Villa Eva\\, Via Santa Chiara 3\\, Ravello\\, Italy",
-      "END:VEVENT","END:VCALENDAR"
-    ].join("\r\n");
-    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Catherine and Jhonathon Wedding//EN","CALSCALE:GREGORIAN"];
+    EVENTS.forEach(function(ev){
+      lines.push("BEGIN:VEVENT",
+        "UID:" + ev.id + "-2027@jhonandkate.com",
+        "DTSTAMP:" + toICSDate(new Date()),
+        "DTSTART:" + toICSDate(ev.start),
+        "DTEND:" + toICSDate(ev.end),
+        "SUMMARY:" + icsEscape(ev.title),
+        "DESCRIPTION:" + icsEscape(ev.desc),
+        "LOCATION:" + icsEscape(ev.loc),
+        "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
     var url = URL.createObjectURL(blob);
-    var a = document.createElement('a'); a.href = url; a.download = "catherine-jhonathon-save-the-date.ics";
+    var a = document.createElement('a'); a.href = url; a.download = "catherine-jhonathon-wedding-weekend.ics";
     document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
   });
 
